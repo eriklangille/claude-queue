@@ -1,0 +1,20 @@
+#!/bin/bash
+# Remove current Claude session from queue
+
+QUEUE_FILE=~/.claude-queue
+LOG_FILE=~/.claude-queue.log
+
+# Read session info from stdin
+read input
+sid=$(echo "$input" | grep -o '"session_id":"[^"]*"' | cut -d'"' -f4)
+
+if [ -z "$sid" ]; then
+    exit 0
+fi
+
+echo "[$(date)] PreToolUse hook: sid=$sid" >> "$LOG_FILE"
+
+# Remove from queue
+sed -i '' "\|^$sid:|d" "$QUEUE_FILE" 2>/dev/null || true
+
+# Let Claude Code set the title back naturally (no need to do anything)

@@ -1,0 +1,28 @@
+#!/bin/bash
+# Add current Claude session to queue with unique marker
+
+QUEUE_FILE=~/.claude-queue
+LOG_FILE=~/.claude-queue.log
+
+# Read session info from stdin
+read input
+sid=$(echo "$input" | grep -o '"session_id":"[^"]*"' | cut -d'"' -f4)
+
+if [ -z "$sid" ]; then
+    echo "[$(date)] No session_id found" >> "$LOG_FILE"
+    exit 0
+fi
+
+# Create a short unique marker from session_id (first 8 chars)
+marker="⏳${sid:0:8}"
+
+# Set the terminal title to include our marker
+# Write directly to /dev/tty to ensure it reaches the terminal
+printf '\033]0;%s\007' "$marker" > /dev/tty 2>/dev/null || true
+
+echo "[$(date)] Stop hook: sid=$sid marker=$marker" >> "$LOG_FILE"
+
+# Only add if not already in queue
+if ! grep -q "^$sid:" "$QUEUE_FILE" 2>/dev/null; then
+    echo "$sid:$(date +%s):$marker" >> "$QUEUE_FILE"
+fi
