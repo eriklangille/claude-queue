@@ -93,24 +93,29 @@ RAYCAST_DIR=~/raycast-extensions/claude-queue
 
 if [ -d "$RAYCAST_DIR" ]; then
     echo "⚠ Raycast extension already exists at $RAYCAST_DIR"
+    echo "  Updating..."
+    cp -r raycast-extension/* "$RAYCAST_DIR/"
 else
     mkdir -p ~/raycast-extensions
     cp -r raycast-extension "$RAYCAST_DIR"
-    cd "$RAYCAST_DIR"
-    npm install
-    echo "✓ Raycast extension installed"
 fi
+
+cd "$RAYCAST_DIR"
+npm install
+npm run build
+echo "✓ Raycast extension built"
 
 echo ""
 echo "═══════════════════════════════════════════════════════"
 echo "Installation complete!"
 echo ""
 echo "Next steps:"
-echo "1. Restart any running Claude Code sessions"
-echo "2. In Raycast, run 'Reload Script Commands'"
-echo "3. Go to Raycast Settings → Extensions → Claude Queue"
+echo "1. In Raycast, search 'Import Extension'"
+echo "   - Select folder: ~/raycast-extensions/claude-queue"
+echo "2. Go to Raycast Settings → Extensions → Claude Queue"
 echo "   - Set a hotkey for 'Next Claude Session'"
-echo "4. Grant permissions:"
+echo "3. Grant permissions:"
 echo "   - System Settings → Privacy & Security → Automation"
 echo "   - Enable 'System Events' for Raycast"
+echo "4. Restart any running Claude Code sessions"
 echo "═══════════════════════════════════════════════════════"

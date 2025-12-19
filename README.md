@@ -23,13 +23,24 @@ Multi-table Claude Code sessions like online poker. Get notified when Claude is 
 ```
 
 Then:
-1. Restart any running Claude Code sessions
-2. In Raycast, run "Reload Script Commands"
+1. Start the Raycast extension dev server:
+   ```bash
+   cd ~/raycast-extensions/claude-queue && npm run dev &
+   ```
+2. In Raycast, search "Import Extension" and select `~/raycast-extensions/claude-queue`
 3. Go to Raycast Settings → Extensions → Claude Queue
    - Set a hotkey for "Next Claude Session" (e.g., `Ctrl+Shift+N`)
 4. Grant permissions:
    - System Settings → Privacy & Security → Automation
    - Enable "System Events" for Raycast
+5. Restart any running Claude Code sessions
+
+## After Reboot
+
+The dev server needs to be restarted after reboot:
+```bash
+cd ~/raycast-extensions/claude-queue && npm run dev &
+```
 
 ## Usage
 
